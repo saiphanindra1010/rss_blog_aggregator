@@ -1,0 +1,315 @@
+import type { BlogSource } from "@/types/aggregator";
+
+/**
+ * Curated RSS/Atom engineering blog feeds. URLs change; update as needed.
+ */
+export const BLOG_SOURCES: BlogSource[] = [
+  {
+    id: "meta",
+    name: "Engineering at Meta",
+    homeUrl: "https://engineering.fb.com",
+    feedUrl: "https://engineering.fb.com/feed/",
+  },
+  {
+    id: "aws",
+    name: "AWS News Blog",
+    homeUrl: "https://aws.amazon.com/blogs/aws/",
+    feedUrl: "https://aws.amazon.com/blogs/aws/feed/",
+  },
+  {
+    id: "all-things-distributed",
+    name: "All Things Distributed",
+    homeUrl: "https://www.allthingsdistributed.com",
+    /** /feed/ often returns 403 to non-browser clients; atom.xml is the canonical feed */
+    feedUrl: "https://www.allthingsdistributed.com/atom.xml",
+  },
+  {
+    id: "netflix",
+    name: "Netflix Tech Blog",
+    homeUrl: "https://netflixtechblog.com",
+    feedUrl: "https://netflixtechblog.com/feed/",
+    alternateFeedUrls: ["https://medium.com/feed/netflix-techblog"],
+    fetchOptions: { allowInsecureTls: true },
+  },
+  {
+    id: "google-research",
+    name: "Google Research Blog",
+    homeUrl: "https://blog.research.google",
+    feedUrl: "https://blog.research.google/feeds/posts/default?alt=rss",
+  },
+  {
+    id: "apple-security",
+    name: "Apple Security Research",
+    homeUrl: "https://security.apple.com/blog",
+    feedUrl: "https://security.apple.com/blog/feed.rss",
+  },
+  {
+    id: "linkedin-eng",
+    name: "LinkedIn Engineering",
+    homeUrl: "https://www.linkedin.com/blog/engineering",
+    feedUrl: "https://feeds.feedburner.com/linkedinengineering",
+  },
+  {
+    id: "uber",
+    name: "Uber Engineering",
+    homeUrl: "https://eng.uber.com",
+    feedUrl: "https://feeds.feedburner.com/uberengineering",
+    alternateFeedUrls: ["https://eng.uber.com/feed/"],
+  },
+  {
+    id: "pinterest",
+    name: "Pinterest Engineering",
+    homeUrl: "https://medium.com/pinterest-engineering",
+    feedUrl: "https://medium.com/feed/pinterest-engineering",
+  },
+  {
+    id: "lyft",
+    name: "Lyft Engineering",
+    homeUrl: "https://eng.lyft.com",
+    feedUrl: "https://eng.lyft.com/feed",
+    fetchOptions: { allowInsecureTls: true },
+  },
+  {
+    id: "dropbox",
+    name: "Dropbox Tech",
+    homeUrl: "https://dropbox.tech",
+    feedUrl: "https://dropbox.tech/feed",
+    alternateFeedUrls: ["https://dropbox.tech/feed/"],
+  },
+  {
+    id: "spotify",
+    name: "Spotify Engineering",
+    homeUrl: "https://engineering.atspotify.com",
+    feedUrl: "https://engineering.atspotify.com/feed",
+  },
+  {
+    id: "github",
+    name: "The GitHub Blog",
+    homeUrl: "https://github.blog",
+    feedUrl: "https://github.blog/feed/",
+  },
+  {
+    id: "airbnb",
+    name: "The Airbnb Tech Blog",
+    homeUrl: "https://medium.com/airbnb-engineering",
+    feedUrl: "https://medium.com/feed/airbnb-engineering",
+  },
+  {
+    id: "stripe",
+    name: "Stripe Engineering",
+    homeUrl: "https://stripe.com/blog",
+    feedUrl: "https://stripe.com/blog/feed.rss",
+  },
+  // Public RSS/Atom for shopify.engineering 404s as of 2026; keep primary in case it returns.
+  {
+    id: "shopify",
+    name: "Shopify Engineering",
+    homeUrl: "https://shopify.engineering",
+    feedUrl: "https://shopify.engineering/rss.xml",
+  },
+  {
+    id: "do",
+    name: "DigitalOcean Blog",
+    homeUrl: "https://www.digitalocean.com/blog",
+    feedUrl: "https://www.digitalocean.com/blog/rss",
+  },
+  {
+    id: "cloudflare",
+    name: "Cloudflare Blog",
+    homeUrl: "https://blog.cloudflare.com",
+    feedUrl: "https://blog.cloudflare.com/rss/",
+  },
+  {
+    id: "reddit",
+    name: "Reddit Engineering",
+    homeUrl: "https://www.reddit.com/r/RedditEng/",
+    feedUrl: "https://old.reddit.com/r/RedditEng/.rss",
+    alternateFeedUrls: ["https://www.reddit.com/r/RedditEng/.rss?format=xml"],
+  },
+  {
+    id: "doordash",
+    name: "DoorDash Engineering",
+    homeUrl: "https://doordash.engineering",
+    feedUrl: "https://doordash.engineering/feed/",
+    alternateFeedUrls: ["https://doordash.engineering/feed"],
+  },
+  {
+    id: "slack",
+    name: "Slack Engineering",
+    homeUrl: "https://slack.engineering",
+    feedUrl: "https://slack.engineering/feed",
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB Engineering",
+    homeUrl: "https://www.mongodb.com/blog",
+    feedUrl: "https://www.mongodb.com/blog/rss",
+  },
+  {
+    id: "microsoft-devblogs",
+    name: "Microsoft Dev Blogs",
+    homeUrl: "https://devblogs.microsoft.com",
+    feedUrl: "https://devblogs.microsoft.com/feed",
+  },
+  {
+    id: "cockroach",
+    name: "Cockroach Labs",
+    homeUrl: "https://www.cockroachlabs.com/blog",
+    /** Main site has no public RSS; FeedBurner mirrors legacy + announcements. */
+    feedUrl: "https://feeds.feedburner.com/cockroachlabs",
+  },
+  {
+    id: "zendesk",
+    name: "Zendesk Engineering",
+    homeUrl: "https://www.zendesk.com/blog",
+    feedUrl: "https://feeds.feedburner.com/zendesk",
+  },
+  {
+    id: "auth0",
+    name: "Auth0 Blog",
+    homeUrl: "https://auth0.com/blog",
+    feedUrl: "https://auth0.com/blog/rss.xml",
+    alternateFeedUrls: ["https://feeds.feedburner.com/Auth0Blog"],
+  },
+  {
+    id: "pulumi",
+    name: "Pulumi Blog",
+    homeUrl: "https://www.pulumi.com/blog",
+    feedUrl: "https://www.pulumi.com/blog/rss.xml",
+  },
+  {
+    id: "redhat",
+    name: "Red Hat Blog",
+    homeUrl: "https://www.redhat.com/en/blog",
+    feedUrl: "https://www.redhat.com/en/rss/blog",
+  },
+  {
+    id: "guardian-eng",
+    name: "The Guardian Engineering",
+    homeUrl: "https://www.theguardian.com/info/about-theguardian/technology/blog",
+    feedUrl: "https://www.theguardian.com/technology/rss",
+  },
+  {
+    id: "medium-eng",
+    name: "Medium Engineering",
+    homeUrl: "https://medium.com/medium-eng",
+    feedUrl: "https://medium.com/feed/medium-eng",
+  },
+  {
+    id: "atlassian",
+    name: "Atlassian Developer Blog",
+    homeUrl: "https://blog.developer.atlassian.com",
+    feedUrl: "https://blog.developer.atlassian.com/feed.xml",
+    alternateFeedUrls: ["https://blog.developer.atlassian.com/feed"],
+  },
+  {
+    id: "soundcloud",
+    name: "SoundCloud Backstage",
+    homeUrl: "https://backstage.soundcloud.com",
+    feedUrl: "https://feeds.feedburner.com/soundcloud",
+  },
+  {
+    id: "instacart",
+    name: "Instacart Tech",
+    homeUrl: "https://tech.instacart.com",
+    feedUrl: "https://tech.instacart.com/feed",
+    fetchOptions: { allowInsecureTls: true },
+  },
+  {
+    id: "nextdoor-eng",
+    name: "Nextdoor Engineering",
+    homeUrl: "https://engblog.nextdoor.com",
+    feedUrl: "https://engblog.nextdoor.com/feed",
+    fetchOptions: { allowInsecureTls: true },
+  },
+  {
+    id: "grab-tech",
+    name: "Grab Tech Blog",
+    homeUrl: "https://engineering.grab.com",
+    feedUrl: "https://engineering.grab.com/feed",
+  },
+  {
+    id: "capital-one",
+    name: "Capital One Tech",
+    homeUrl: "https://www.capitalone.com/tech/blog/",
+    feedUrl: "https://www.capitalone.com/tech/blog/feed/",
+  },
+  {
+    id: "disney-streaming",
+    name: "Disney Streaming",
+    homeUrl: "https://medium.com/disney-streaming",
+    feedUrl: "https://medium.com/feed/disney-streaming",
+  },
+  {
+    id: "databricks",
+    name: "Databricks",
+    homeUrl: "https://www.databricks.com/blog",
+    feedUrl: "https://www.databricks.com/feed",
+  },
+  {
+    id: "grafana",
+    name: "Grafana Labs",
+    homeUrl: "https://grafana.com/blog",
+    feedUrl: "https://grafana.com/blog/feed",
+    fetchOptions: { timeoutMs: 40_000 },
+  },
+  {
+    id: "newrelic",
+    name: "New Relic Blog",
+    homeUrl: "https://newrelic.com/blog",
+    feedUrl: "https://newrelic.com/blog/feed",
+  },
+  {
+    id: "twilio",
+    name: "Twilio Blog",
+    homeUrl: "https://www.twilio.com/en-us/blog",
+    feedUrl: "https://www.twilio.com/blog/feed",
+    alternateFeedUrls: ["https://www.twilio.com/feed"],
+  },
+  {
+    id: "postman",
+    name: "Postman Blog",
+    homeUrl: "https://blog.postman.com",
+    feedUrl: "https://blog.postman.com/feed",
+  },
+  {
+    id: "datadog",
+    name: "Datadog Blog",
+    homeUrl: "https://www.datadoghq.com/blog",
+    feedUrl: "https://www.datadoghq.com/feed/atom",
+  },
+  {
+    id: "redis",
+    name: "Redis Blog",
+    homeUrl: "https://redis.io/blog",
+    feedUrl: "https://redis.io/feed",
+  },
+  {
+    id: "vercel",
+    name: "Vercel News",
+    homeUrl: "https://vercel.com/blog",
+    feedUrl: "https://vercel.com/atom",
+    alternateFeedUrls: ["https://vercel.com/feed", "https://vercel.com/blog/feed"],
+  },
+  {
+    id: "coinbase",
+    name: "Coinbase Blog",
+    homeUrl: "https://www.coinbase.com/blog",
+    feedUrl: "https://blog.coinbase.com/feed",
+    alternateFeedUrls: [
+      "https://www.coinbase.com/blog/feed",
+      "https://www.coinbase.com/blog/feed.xml",
+    ],
+  },
+  {
+    id: "amplitude",
+    name: "Amplitude Blog",
+    homeUrl: "https://amplitude.com/blog",
+    feedUrl: "https://amplitude.com/feed",
+    alternateFeedUrls: ["https://amplitude.com/blog/feed", "https://amplitude.com/blog/feed/atom/"],
+  },
+];
+
+export function getSourceById(id: string): BlogSource | undefined {
+  return BLOG_SOURCES.find((s) => s.id === id);
+}
