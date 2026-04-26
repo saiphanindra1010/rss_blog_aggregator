@@ -10,7 +10,7 @@ export function ContributeBanner() {
         </p>
       </div>
       <a
-        href="https://github.com/saiphanindra/nextapp"
+        href="https://github.com/saiphanindra1010/rss_blog_aggregator"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex shrink-0 items-center justify-center rounded-md bg-sky-100 px-3 py-1.5 text-sm font-medium text-sky-900 transition-colors hover:bg-sky-200 dark:bg-sky-900 dark:text-sky-100 dark:hover:bg-sky-800"
